@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Accueil{% endblock %} - Cabinet médical</title>
+    <link rel="stylesheet" href="{% static 'AccountApp/css/style.css' %}">
+</head>
+<body>
+    {% include "header.html" %}
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

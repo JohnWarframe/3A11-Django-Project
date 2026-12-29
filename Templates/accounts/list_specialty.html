@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Spécialités{% endblock %}
+{% block content %}
+<h1>Liste des spécialités</h1>
+{% if perms.AccountApp.add_speciality %}
+    <p><a href="{% url 'createSpecialty' %}">Ajouter une spécialité</a></p>
+{% endif %}
+<ul>
+    {% for s in specialties %}
+        <li>
+            <a href="{% url 'detailsSpecialty' s.pk %}">{{ s.name }}</a>
+            {% if perms.AccountApp.change_speciality %}
+                <a href="{% url 'updateSpeciality' s.pk %}">Modifier</a>
+            {% endif %}
+            {% if perms.AccountApp.delete_speciality %}
+                <a href="{% url 'deleteSpeciality' s.pk %}">Supprimer</a>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>Liste vide</li>
+    {% endfor %}
+</ul>
+{% endblock %}

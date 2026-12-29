@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Suppression{% endblock %}
+{% block content %}
+<h1>Supprimer le RDV {{ object.id }} ?</h1>
+<p>{{ object }}</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">OUI</button>
+    <a href="{% url 'listeRendezVousByPatient' object.patient_id %}">Annuler</a>
+</form>
+{% endblock %}

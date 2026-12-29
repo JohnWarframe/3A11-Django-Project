@@ -1,0 +1,15 @@
+<header>
+    <nav>
+        <a href="{% url 'listSpecialties' %}">Spécialités</a>
+        <a href="{% url 'listepatients' %}">Patients</a>
+    </nav>
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            Welcome {{ user.username }}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+</header>

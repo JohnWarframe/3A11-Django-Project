@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Rendez-vous{% endblock %}
+{% block content %}
+<h1>RDV de {{ patient }}</h1>
+{% if listerendezvous %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Médecin</th>
+                <th>Motif</th>
+                <th>Statut</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in listerendezvous %}
+                <tr>
+                    <td>{{ d.appointment_date|date:"d/m/Y H:i" }}</td>
+                    <td>{{ d.doctor }}</td>
+                    <td>{{ d.reason }}</td>
+                    <td>{{ d.get_status_display }}</td>
+                    <td>
+                        {% if d.status == 'PENDING' and d.pk in editable_ids %}
+                            <a href="{% url 'updateRDVByPatient' d.id %}">Modifier RDV</a>
+                        {% else %}
+                            ----
+                        {% endif %}
+                        {% if d.pk in deletable_ids %}
+                            <a href="{% url 'deleteRDVByPatient' d.id %}">Supprimer RDV</a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>Aucun rendez-vous</p>
+{% endif %}
+<p><a href="{% url 'listepatients' %}">Retour aux patients</a></p>
+{% endblock %}
